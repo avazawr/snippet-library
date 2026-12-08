@@ -1,5 +1,15 @@
+import db from "@/lib/db";
+
 export type Snippet = {
   id: string;
+  title: string;
+  language: string;
+  description: string;
+  code: string;
+};
+
+type SnippetRow = {
+  id: number;
   title: string;
   language: string;
   description: string;
@@ -30,43 +40,52 @@ const snippets: Snippet[] = [
   },
 ];
 
-// function mapSnippet(row: DeliveryRow): Snippet {
-//   return {
-//     id: String(row.id),
-//     pickup: row.pickup,
-//     destination: row.destination,
-//     status: row.status,
-//   };
-// }
-
-export function getAllSnippets(): Snippet[] {
-  return snippets;
+function mapSnippet(row: SnippetRow): Snippet {
+  return {
+    id: String(row.id),
+    title: row.title,
+    language: row.language,
+    description: row.description,
+    code: row.code,
+  };
 }
 
-export function getSnippetById(id: string): Snippet | null {
-  return snippets.find((snippet) => snippet.id === id) || null;
+export async function getAllSnippets(): Promise<Snippet[]> {
+  const rows = db.prepare("SELECT * FROM snippets").all() as SnippetRow[];
+  return rows.map(mapSnippet);
 }
 
-export function getAllLanguages(): string[] {
-  return [...new Set(snippets.map((snippet) => snippet.language))];
-  //return ["CSS", "JavaScript", "TypeScript"];
+export async function getSnippetById(id: string): Promise<Snippet | null> {
+  const row = db.prepare("SELECT * FROM snippets WHERE id = ?").get(id) as
+    | SnippetRow
+    | undefined;
+  console.log(row);
+  return row ? mapSnippet(row) : null;
+}
+
+export async function getAllLanguages(): Promise<string[]> {
+  const languages = db
+    .prepare("SELECT DISTINCT language FROM snippets ORDER BY language")
+    .all() as { language: string }[];
+
+  return languages.map((row) => row.language);
 }
 
 export function createSnippet(
   snippet: Pick<Snippet, "title" | "language" | "description" | "code">,
 ): Snippet {
-  // const row = db
-  //   .prepare(
-  //     `INSERT INTO deliveries (pickup, destination, status)
-  //      VALUES (?, ?, 'active')
-  //      RETURNING *`,
-  //   )
-  //   .get(delivery.pickup, delivery.destination) as DeliveryRow;
-  const new_snippet: Snippet = {
-    ...snippet,
-    id: "4",
-  };
-  snippets.push(new_snippet);
+  const row = db
+    .prepare(
+      `INSERT INTO snippets (title, language, description, code)
+       VALUES (?, ?, ?, ?)
+       RETURNING *`,
+    )
+    .get(
+      snippet.title,
+      snippet.language,
+      snippet.description,
+      snippet.code,
+    ) as SnippetRow;
 
-  return new_snippet;
+  return mapSnippet(row);
 }

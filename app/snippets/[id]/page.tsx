@@ -6,7 +6,7 @@ export default async function SnippetDetailPage({
   params,
 }: PageProps<"/snippets/[id]">) {
   const { id } = await params;
-  const snippet = getSnippetById(id);
+  const snippet = await getSnippetById(id);
 
   if (!snippet) {
     notFound();

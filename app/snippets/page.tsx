@@ -5,9 +5,9 @@ import {
 import Link from "next/link";
 import SnippetsFilter from "./snippets_filter";
 
-export default function SnippetsPage() {
-  const snippets = getAllSnippets();
-  const languages = getAllLanguages();
+export default async function SnippetsPage() {
+  const snippets = await getAllSnippets();
+  const languages = await getAllLanguages();
 
   return (
     <main>
