@@ -35,7 +35,7 @@ export async function getSnippetById(id: string): Promise<Snippet | null> {
   const row = db.prepare("SELECT * FROM snippets WHERE id = ?").get(id) as
     | SnippetRow
     | undefined;
-  console.log(row);
+
   return row ? mapSnippet(row) : null;
 }
 

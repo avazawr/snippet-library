@@ -1,4 +1,4 @@
-import { Cherry_Bomb_One, JetBrains_Mono } from "next/font/google";
+import { Cherry_Bomb_One, JetBrains_Mono, Geist } from "next/font/google";
 
 const cherryBomb = Cherry_Bomb_One({
   weight: "400",
@@ -13,6 +13,10 @@ const jetBrainsMono = JetBrains_Mono({
 
 import "./globals.css";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+
 
 export default function RootLayout({
   children,
@@ -22,7 +26,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cherryBomb.variable} ${jetBrainsMono.variable}`}
+      className={cn(cherryBomb.variable, jetBrainsMono.variable, "font-sans", geist.variable)}
     >
       <body>
         <header className="bg-primary text-white px-10 py-[22px] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">

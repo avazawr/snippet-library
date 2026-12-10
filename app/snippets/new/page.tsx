@@ -1,4 +1,8 @@
 import { addSnippet } from "@/app/actions";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 export default function NewSnippetPage() {
   return (
@@ -7,45 +11,39 @@ export default function NewSnippetPage() {
         <h1 className="text-[32px] leading-[1.2] mb-5">New snippet request</h1>
 
         <form className="grid gap-[0.85rem]" action={addSnippet}>
-          <label className="grid gap-[0.35rem] font-semibold">
-            title
-            <input
-              name="title"
-              required
-              className="font-[inherit] border border--border rounded-lg px-3 py-[0.55rem] bg-white text-text"
-            />
-          </label>
-          <label className="grid gap-[0.35rem] font-semibold">
-            language
-            <input
+          <div className="grid gap-2">
+            <Label htmlFor="title">title</Label>
+            <Input id="title" name="title" required className="bg-white" />
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor="language">language</Label>
+            <Input
+              id="language"
               name="language"
               required
-              className="font-[inherit] border border-border rounded-lg px-3 py-[0.55rem] bg-white text-text"
+              className="bg-white"
             />
-          </label>
-          <label className="grid gap-[0.35rem] font-semibold">
-            description
-            <input
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor="description">description</Label>
+            <Input
+              id="description"
               name="description"
               required
-              className="font-[inherit] border border-border rounded-lg px-3 py-[0.55rem] bg-white text-text"
+              className="bg-white"
             />
-          </label>
-          <label className="grid gap-[0.35rem] font-semibold">
-            code
-            <textarea
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor="code">code</Label>
+            <Textarea
               name="code"
+              id="code"
               required
-              className="font-[inherit] border border-border rounded-lg px-3 py-[0.55rem] bg-white text-text"
-            ></textarea>
-          </label>
+              className="bg-white"
+            ></Textarea>
+          </div>
           <div>
-            <button
-              type="submit"
-              className="inline-block bg-primary text-white px-[22px] py-[11px] rounded-lg mt-3 transition-colors duration-200 hover:bg-primary-hover"
-            >
-              Create snippet
-            </button>
+            <Button type="submit">Create snippet</Button>
           </div>
         </form>
       </section>

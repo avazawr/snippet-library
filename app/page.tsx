@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function HomePage() {
   return (
@@ -10,14 +11,12 @@ export default function HomePage() {
         alt="A courier on a delivery"
         width={200}
         height={200}
+        loading="eager"
       />
 
-      <p className="my-3 text-muted">All your snippets in one place.</p>
+      <p className="my-3 text-foreground">All your snippets in one place.</p>
 
-      <Link
-        className="inline-block bg-primary text-white px-[22px] py-[11px] rounded-lg mt-3 transition-colors duration-200 hover:bg-primary-hover"
-        href="/snippets"
-      >
+      <Link href="/snippets" className={buttonVariants()}>
         View all snippets
       </Link>
     </main>

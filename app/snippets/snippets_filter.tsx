@@ -3,6 +3,17 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Snippet } from "@/lib/services/snippetsService";
+import { buttonVariants } from "@/components/ui/button";
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export default function SnippetsFilter({
   snippets,
@@ -22,55 +33,50 @@ export default function SnippetsFilter({
     <div>
       <div className="flex flex-wrap gap-3 items-center justify-between mb-5">
         <div className="flex gap-2 items-center">
-          <label
-            className="text-[var(--muted)] text-[0.95rem]"
-            htmlFor="language-filter"
-          >
-            Language
-          </label>
-          <select
-            className="font-[inherit] border border-border rounded-lg px-3 py-[0.55rem] bg-white text-text"
-            id="language-filter"
+          <Label htmlFor="language">Language</Label>
+          <Select
             value={language}
-            onChange={(event) =>
-              setLanguage(event.target.value as (typeof languages)[number])
-            }
+            onValueChange={(value) => setLanguage(value ?? "all")}
           >
-            {languages.map((value) => (
-              <option key={value} value={value}>
-                {value === "all" ? "All" : value}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger className="w-[180px] bg-white">
+              <SelectValue placeholder="Filter by language" />
+            </SelectTrigger>
+            <SelectContent>
+              {languages.map((item) => (
+                <SelectItem key={item} value={item}>
+                  {item === "all" ? "All" : item}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
-        {
-          <Link
-            className="inline-block bg-primary text-white px-[22px] py-[11px] rounded-lg mt-3 transition-colors duration-200 hover:bg-primary-hover"
-            href="/snippets/new"
-          >
-            New snippet
-          </Link>
-        }
+        <Link href="/snippets/new" className={buttonVariants()}>
+          New snippet
+        </Link>
       </div>
 
       {visible.length === 0 ? (
         <p className="state-message">No snippets match this filter.</p>
       ) : (
-        <ul className="list-none m-0 p-0 grid gap-3">
-          {visible.map((snippet) => (
-            <li
-              className="border border-border rounded-[calc(var(--radius)-2px)] px-4 py-[0.9rem] bg-white"
-              key={snippet.id}
-            >
-              <Link
-                className="font-semibold no-underline block"
-                href={`/snippets/${snippet.id}`}
-              >
-                {snippet.title} ({snippet.language})
-              </Link>
-            </li>
-          ))}
-        </ul>
+        visible.map((snippet) => (
+          <Link
+            key={snippet.id}
+            className="font-semibold no-underline block"
+            href={`/snippets/${snippet.id}`}
+          >
+            <Card className="mb-[10px]">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle>{snippet.title}</CardTitle>
+                  <Badge variant="secondary">{snippet.language}</Badge>
+                </div>
+              </CardHeader>
+              <CardContent className="text-muted-foreground">
+                {snippet.description}
+              </CardContent>
+            </Card>
+          </Link>
+        ))
       )}
     </div>
   );
