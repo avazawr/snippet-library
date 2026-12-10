@@ -25,8 +25,8 @@ export default function RootLayout({
       className={`${cherryBomb.variable} ${jetBrainsMono.variable}`}
     >
       <body>
-        <header>
-          <h1>
+        <header className="bg-primary text-white px-10 py-[22px] shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+          <h1 className="max-w-[1000px] mx-auto text-2xl font-normal [text-shadow:3px_3px_5px_#26352f] tracking-[3px] font-[family-name:var(--font-cherry-bomb)]">
             <Link href="/">Code Snippet Library</Link>
           </h1>
         </header>

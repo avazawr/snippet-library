@@ -3,8 +3,8 @@ import Image from "next/image";
 
 export default function HomePage() {
   return (
-    <main>
-      <h1>Code Snippet Library</h1>
+    <main className="max-w-[1000px] mx-auto my-[55px] px-6">
+      <h1 className="text-[32px] leading-[1.2] mb-5">Code Snippet Library</h1>
       <Image
         src="/pic.jpg"
         alt="A courier on a delivery"
@@ -12,9 +12,14 @@ export default function HomePage() {
         height={200}
       />
 
-      <p>All your snippets in one place.</p>
+      <p className="my-3 text-muted">All your snippets in one place.</p>
 
-      <Link href="/snippets">View all snippets</Link>
+      <Link
+        className="inline-block bg-primary text-white px-[22px] py-[11px] rounded-lg mt-3 transition-colors duration-200 hover:bg-primary-hover"
+        href="/snippets"
+      >
+        View all snippets
+      </Link>
     </main>
   );
 }

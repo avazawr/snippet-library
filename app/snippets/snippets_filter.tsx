@@ -20,10 +20,16 @@ export default function SnippetsFilter({
 
   return (
     <div>
-      <div className="toolbar">
-        <div className="filter-control">
-          <label htmlFor="language-filter">Language</label>
+      <div className="flex flex-wrap gap-3 items-center justify-between mb-5">
+        <div className="flex gap-2 items-center">
+          <label
+            className="text-[var(--muted)] text-[0.95rem]"
+            htmlFor="language-filter"
+          >
+            Language
+          </label>
           <select
+            className="font-[inherit] border border-border rounded-lg px-3 py-[0.55rem] bg-white text-text"
             id="language-filter"
             value={language}
             onChange={(event) =>
@@ -38,7 +44,10 @@ export default function SnippetsFilter({
           </select>
         </div>
         {
-          <Link className="button-link" href="/snippets/new">
+          <Link
+            className="inline-block bg-primary text-white px-[22px] py-[11px] rounded-lg mt-3 transition-colors duration-200 hover:bg-primary-hover"
+            href="/snippets/new"
+          >
             New snippet
           </Link>
         }
@@ -47,10 +56,16 @@ export default function SnippetsFilter({
       {visible.length === 0 ? (
         <p className="state-message">No snippets match this filter.</p>
       ) : (
-        <ul className="snippet-list">
+        <ul className="list-none m-0 p-0 grid gap-3">
           {visible.map((snippet) => (
-            <li key={snippet.id}>
-              <Link href={`/snippets/${snippet.id}`}>
+            <li
+              className="border border-border rounded-[calc(var(--radius)-2px)] px-4 py-[0.9rem] bg-white"
+              key={snippet.id}
+            >
+              <Link
+                className="font-semibold no-underline block"
+                href={`/snippets/${snippet.id}`}
+              >
                 {snippet.title} ({snippet.language})
               </Link>
             </li>
