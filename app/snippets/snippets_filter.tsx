@@ -14,6 +14,7 @@ import {
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { FavoritesButton } from "@/components/favorites-button";
 
 export default function SnippetsFilter({
   snippets,
@@ -68,7 +69,10 @@ export default function SnippetsFilter({
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle>{snippet.title}</CardTitle>
-                  <Badge variant="secondary">{snippet.language}</Badge>
+                  <div className="flex items-center gap-2">
+                    <Badge variant="secondary">{snippet.language}</Badge>
+                    <FavoritesButton snippetId={snippet.id}></FavoritesButton>
+                  </div>
                 </div>
               </CardHeader>
               <CardContent className="text-muted-foreground">

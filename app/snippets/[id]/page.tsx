@@ -10,6 +10,7 @@ import {
   CodeBlockHeader,
   CodeBlockTitle,
 } from "@/components/ui/code-block";
+import { FavoritesButton } from "@/components/favorites-button";
 
 export default async function SnippetDetailPage({
   params,
@@ -23,7 +24,10 @@ export default async function SnippetDetailPage({
 
   return (
     <main className="max-w-[1000px] mx-auto my-[55px] px-6">
-      <h1 className="text-[32px] leading-[1.2] mb-5">{snippet.title}</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-[32px] leading-[1.2] mb-5">{snippet.title}</h1>
+        <FavoritesButton snippetId={snippet.id}></FavoritesButton>
+      </div>
       <p className="text-base my-3 text-foreground">{snippet.description}</p>
 
       <CodeBlock className="border-primary bg-white">

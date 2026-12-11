@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSnippet } from "@/lib/services/snippetsService";
+import { getSnippetsByIds } from "@/lib/services/snippetsService";
 
 type SnippetInput = {
   title: string;
@@ -29,4 +30,8 @@ export async function addSnippet(input: SnippetInput) {
 
   await createSnippet({ title, language, description, code: prittyCode });
   revalidatePath("/snippets");
+}
+
+export async function fetchSnippetsByIds(ids: string[]) {
+  return getSnippetsByIds(ids);
 }

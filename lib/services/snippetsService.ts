@@ -31,6 +31,20 @@ export async function getAllSnippets(): Promise<Snippet[]> {
   return rows.map(mapSnippet);
 }
 
+export async function getSnippetsByIds(
+  snippetsIds: string[],
+): Promise<Snippet[]> {
+  if (snippetsIds.length === 0) return [];
+
+  const placeholders = snippetsIds.map(() => "?").join(", ");
+
+  const rows = db
+    .prepare(`SELECT * FROM snippets WHERE id IN (${placeholders})`)
+    .all(...snippetsIds) as SnippetRow[];
+
+  return rows.map(mapSnippet);
+}
+
 export async function getSnippetById(id: string): Promise<Snippet | null> {
   const row = db.prepare("SELECT * FROM snippets WHERE id = ?").get(id) as
     | SnippetRow
